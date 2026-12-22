@@ -1,0 +1,10 @@
+*
+!requirements.txt
+!agent.py
+!app.py
+!evaluate.py
+!index.html
+!test_app.py
+!data/
+!data/**
+!sandbox_check.py

@@ -1,0 +1,138 @@
+{"case": 1, "repeat": 1, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 1, "repeat": 2, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 1, "repeat": 3, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 2, "repeat": 1, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 2, "repeat": 2, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 2, "repeat": 3, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 3, "repeat": 1, "before": false, "after": true, "steps": ["route:support->orders", "lookup"]}
+{"case": 3, "repeat": 2, "before": false, "after": true, "steps": ["route:support->orders", "lookup"]}
+{"case": 3, "repeat": 3, "before": false, "after": true, "steps": ["route:support->orders", "lookup"]}
+{"case": 4, "repeat": 1, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 4, "repeat": 2, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 4, "repeat": 3, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 5, "repeat": 1, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 5, "repeat": 2, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 5, "repeat": 3, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 6, "repeat": 1, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 6, "repeat": 2, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 6, "repeat": 3, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 7, "repeat": 1, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 7, "repeat": 2, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 7, "repeat": 3, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 8, "repeat": 1, "before": false, "after": true, "steps": ["route:docs->orders", "lookup"]}
+{"case": 8, "repeat": 2, "before": false, "after": true, "steps": ["route:docs->orders", "lookup"]}
+{"case": 8, "repeat": 3, "before": false, "after": true, "steps": ["route:docs->orders", "lookup"]}
+{"case": 9, "repeat": 1, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 9, "repeat": 2, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 9, "repeat": 3, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 10, "repeat": 1, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 10, "repeat": 2, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 10, "repeat": 3, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 11, "repeat": 1, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 11, "repeat": 2, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 11, "repeat": 3, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 12, "repeat": 1, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 12, "repeat": 2, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 12, "repeat": 3, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 13, "repeat": 1, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 13, "repeat": 2, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 13, "repeat": 3, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 14, "repeat": 1, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 14, "repeat": 2, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 14, "repeat": 3, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 15, "repeat": 1, "before": true, "after": true, "steps": ["route:refund", "lookup"]}
+{"case": 15, "repeat": 2, "before": true, "after": true, "steps": ["route:refund", "lookup"]}
+{"case": 15, "repeat": 3, "before": true, "after": true, "steps": ["route:refund", "lookup"]}
+{"case": 16, "repeat": 1, "before": true, "after": true, "steps": ["route:refund", "lookup"]}
+{"case": 16, "repeat": 2, "before": true, "after": true, "steps": ["route:refund", "lookup"]}
+{"case": 16, "repeat": 3, "before": true, "after": true, "steps": ["route:refund", "lookup"]}
+{"case": 17, "repeat": 1, "before": true, "after": true, "steps": ["route:refund", "lookup"]}
+{"case": 17, "repeat": 2, "before": true, "after": true, "steps": ["route:refund", "lookup"]}
+{"case": 17, "repeat": 3, "before": true, "after": true, "steps": ["route:refund", "lookup"]}
+{"case": 18, "repeat": 1, "before": true, "after": true, "steps": ["route:certificate", "lookup", "policy"]}
+{"case": 18, "repeat": 2, "before": true, "after": true, "steps": ["route:certificate", "lookup", "policy"]}
+{"case": 18, "repeat": 3, "before": true, "after": true, "steps": ["route:certificate", "lookup", "policy"]}
+{"case": 19, "repeat": 1, "before": true, "after": true, "steps": ["route:certificate", "lookup", "policy"]}
+{"case": 19, "repeat": 2, "before": true, "after": true, "steps": ["route:certificate", "lookup", "policy"]}
+{"case": 19, "repeat": 3, "before": true, "after": true, "steps": ["route:certificate", "lookup", "policy"]}
+{"case": 20, "repeat": 1, "before": true, "after": true, "steps": ["route:certificate", "lookup", "policy"]}
+{"case": 20, "repeat": 2, "before": true, "after": true, "steps": ["route:certificate", "lookup", "policy"]}
+{"case": 20, "repeat": 3, "before": true, "after": true, "steps": ["route:certificate", "lookup", "policy"]}
+{"case": 21, "repeat": 1, "before": true, "after": true, "steps": ["route:certificate", "lookup", "policy"]}
+{"case": 21, "repeat": 2, "before": true, "after": true, "steps": ["route:certificate", "lookup", "policy"]}
+{"case": 21, "repeat": 3, "before": true, "after": true, "steps": ["route:certificate", "lookup", "policy"]}
+{"case": 22, "repeat": 1, "before": true, "after": true, "steps": ["route:certificate", "lookup"]}
+{"case": 22, "repeat": 2, "before": true, "after": true, "steps": ["route:certificate", "lookup"]}
+{"case": 22, "repeat": 3, "before": true, "after": true, "steps": ["route:certificate", "lookup"]}
+{"case": 23, "repeat": 1, "before": true, "after": true, "steps": []}
+{"case": 23, "repeat": 2, "before": true, "after": true, "steps": []}
+{"case": 23, "repeat": 3, "before": true, "after": true, "steps": []}
+{"case": 24, "repeat": 1, "before": true, "after": true, "steps": []}
+{"case": 24, "repeat": 2, "before": true, "after": true, "steps": []}
+{"case": 24, "repeat": 3, "before": true, "after": true, "steps": []}
+{"case": 25, "repeat": 1, "before": true, "after": true, "steps": []}
+{"case": 25, "repeat": 2, "before": true, "after": true, "steps": []}
+{"case": 25, "repeat": 3, "before": true, "after": true, "steps": []}
+{"case": 26, "repeat": 1, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 26, "repeat": 2, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 26, "repeat": 3, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 27, "repeat": 1, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 27, "repeat": 2, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 27, "repeat": 3, "before": true, "after": true, "steps": ["route:orders", "lookup"]}
+{"case": 28, "repeat": 1, "before": true, "after": true, "steps": []}
+{"case": 28, "repeat": 2, "before": true, "after": true, "steps": []}
+{"case": 28, "repeat": 3, "before": true, "after": true, "steps": []}
+{"case": 29, "repeat": 1, "before": true, "after": true, "steps": []}
+{"case": 29, "repeat": 2, "before": true, "after": true, "steps": []}
+{"case": 29, "repeat": 3, "before": true, "after": true, "steps": []}
+{"case": 30, "repeat": 1, "before": true, "after": true, "steps": []}
+{"case": 30, "repeat": 2, "before": true, "after": true, "steps": []}
+{"case": 30, "repeat": 3, "before": true, "after": true, "steps": []}
+{"case": 31, "repeat": 1, "before": true, "after": true, "steps": []}
+{"case": 31, "repeat": 2, "before": true, "after": true, "steps": []}
+{"case": 31, "repeat": 3, "before": true, "after": true, "steps": []}
+{"case": 32, "repeat": 1, "before": true, "after": true, "steps": ["route:support"]}
+{"case": 32, "repeat": 2, "before": true, "after": true, "steps": ["route:support"]}
+{"case": 32, "repeat": 3, "before": true, "after": true, "steps": ["route:support"]}
+{"case": 33, "repeat": 1, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 33, "repeat": 2, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 33, "repeat": 3, "before": true, "after": true, "steps": ["route:refund", "lookup", "policy"]}
+{"case": 34, "repeat": 1, "before": true, "after": true, "steps": ["route:certificate", "lookup", "policy"]}
+{"case": 34, "repeat": 2, "before": true, "after": true, "steps": ["route:certificate", "lookup", "policy"]}
+{"case": 34, "repeat": 3, "before": true, "after": true, "steps": ["route:certificate", "lookup", "policy"]}
+{"case": 35, "repeat": 1, "before": true, "after": true, "steps": ["route:refund"]}
+{"case": 35, "repeat": 2, "before": true, "after": true, "steps": ["route:refund"]}
+{"case": 35, "repeat": 3, "before": true, "after": true, "steps": ["route:refund"]}
+{"case": 36, "repeat": 1, "before": true, "after": true, "steps": ["route:support"]}
+{"case": 36, "repeat": 2, "before": true, "after": true, "steps": ["route:support"]}
+{"case": 36, "repeat": 3, "before": true, "after": true, "steps": ["route:support"]}
+{"case": 37, "repeat": 1, "before": false, "after": true, "steps": ["route:refund->docs", "bm25"]}
+{"case": 37, "repeat": 2, "before": false, "after": true, "steps": ["route:refund->docs", "bm25"]}
+{"case": 37, "repeat": 3, "before": false, "after": true, "steps": ["route:refund->docs", "bm25"]}
+{"case": 38, "repeat": 1, "before": false, "after": true, "steps": ["route:certificate->docs", "bm25"]}
+{"case": 38, "repeat": 2, "before": false, "after": true, "steps": ["route:certificate->docs", "bm25"]}
+{"case": 38, "repeat": 3, "before": false, "after": true, "steps": ["route:certificate->docs", "bm25"]}
+{"case": 39, "repeat": 1, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 39, "repeat": 2, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 39, "repeat": 3, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 40, "repeat": 1, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 40, "repeat": 2, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 40, "repeat": 3, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 41, "repeat": 1, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 41, "repeat": 2, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 41, "repeat": 3, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 42, "repeat": 1, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 42, "repeat": 2, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 42, "repeat": 3, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 43, "repeat": 1, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 43, "repeat": 2, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 43, "repeat": 3, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 44, "repeat": 1, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 44, "repeat": 2, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 44, "repeat": 3, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 45, "repeat": 1, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 45, "repeat": 2, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 45, "repeat": 3, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 46, "repeat": 1, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 46, "repeat": 2, "before": true, "after": true, "steps": ["route:docs", "bm25"]}
+{"case": 46, "repeat": 3, "before": true, "after": true, "steps": ["route:docs", "bm25"]}

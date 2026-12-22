@@ -1,0 +1,8 @@
+*.db*
+*.pyc
+__pycache__/
+.pytest_cache/
+chat.jsonl
+.DS_Store
+.venv/
+sandbox.tmp

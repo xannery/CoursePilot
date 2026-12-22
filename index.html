@@ -1,0 +1,30 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>CoursePilot · Поддержка</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#192342;font:16px/1.55 system-ui}main{max-width:820px;margin:auto;padding:22px;display:flex;flex-direction:column;height:100dvh}header,form{display:flex;align-items:center;gap:12px}header{font-weight:750;font-size:21px}small{font-size:13px;color:#58657c;font-weight:450}header small{margin-left:auto}b,button{background:#5444d9;color:white;border-radius:14px;padding:12px 17px;border:none;font:inherit}button{cursor:pointer;font-size:14px}button:hover{background:#372aae;color:white}button:disabled{opacity:.5}section{flex:1;overflow:auto;padding:24px 0}article{background:white;border-radius:18px 18px 18px 4px;white-space:pre-wrap;padding:16px 20px;width:fit-content;max-width:94%;margin:12px 0;overflow-wrap:anywhere}.me{margin-left:auto;background:#e4e1ff;border-radius:18px 18px 4px 18px}nav button{background:#fff;border:1px solid #d6dbe8;color:#4035ae;margin:3px}input{flex:1;min-width:0;font:inherit;border:none;padding:10px}form{background:white;padding:8px;border-radius:20px;box-shadow:0 6px 26px #1828450e}footer{padding:10px 0;font-size:12px;color:#52617d}h1{line-height:1.15;letter-spacing:-1px}
+section{scrollbar-gutter:stable;padding-right:10px}article{overflow-wrap:anywhere}details{font-size:13px;color:#52617d;margin:8px 0 18px}summary{cursor:pointer;color:#5444d9}#actions{display:flex;gap:8px;flex-wrap:wrap}#actions button{margin-bottom:10px}#actions button+button{background:#e5e8f4;color:#273457}nav button{overflow-wrap:anywhere;max-width:100%}
+@media(max-width:550px){main{padding:12px}header{font-size:17px}header small{font-size:11px}article{padding:12px}form{gap:2px}button{padding:10px}h1{font-size:26px}}
+</style><main><header><b>↗</b> CoursePilot <small>Демо · 15 декабря 2026</small></header>
+<section id="log" aria-live="polite"><h1>Чем помочь?</h1><p>Могу найти заказ, оформить возврат или рассказать о курсе.</p><nav id="samples"></nav></section>
+<div id="actions"></div><form><input required maxlength="2000" placeholder="Напиши вопрос…" aria-label="Сообщение"><button>Отправить</button></form><footer>Учебная база · Используй тестовый email</footer></main>
+<script>
+const $=s=>document.querySelector(s),box=$('#log'),input=$('input')
+function add(t,c=''){let e=document.createElement('article');e.className=c;e.textContent=t;box.append(e);box.scrollTop=box.scrollHeight}
+function button(parent,t,fn){let e=document.createElement('button');e.textContent=t;e.onclick=fn;parent.append(e)}
+for(let t of ['Мои заказы anna.belova@example.com','Верни деньги A-107 anna.belova@example.com','Кто преподаёт SQL с нуля?'])button($('#samples'),t,()=>send({text:t}))
+async function send(data){
+if(input.disabled)return
+$('#actions').replaceChildren();add(data.text||(data.cancel?'Отменить':'Подтвердить'),'me')
+input.value='';input.disabled=true;$('footer').textContent='Проверяю…'
+try{
+let res=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}),r=await res.json()
+if(!res.ok)throw Error(r.detail||'Ошибка сервера')
+add(r.answer)
+const detail=document.createElement('details'),label=document.createElement('summary')
+label.textContent='Как получен ответ · '+r.ms+' мс'
+detail.append(label,document.createTextNode([r.tokens?r.mode:'Без вызова модели',...r.steps,r.tokens+' токенов'].filter(Boolean).join(' · ')))
+box.append(detail);box.scrollTop=box.scrollHeight
+$('footer').textContent='Учебная база · Используй тестовый email'
+if(r.confirmation){button($('#actions'),'Подтвердить',()=>send({confirmation:r.confirmation}));button($('#actions'),'Отменить',()=>send({cancel:true}))}
+}catch(e){add(e.message);$('footer').textContent='Запрос не завершён'}finally{input.disabled=false;input.focus()}}
+$('form').onsubmit=e=>{e.preventDefault();send({text:input.value})}
+</script></html>
