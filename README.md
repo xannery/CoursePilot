@@ -58,3 +58,5 @@ docker run --rm -p 127.0.0.1:8088:8088 coursepilot
 - `python feedback_eval.py` — контрольный и экспериментальный режимы на четырёх видах сбоев SQLite. Трейсы сохраняются в feedback.jsonl.
 - `python compare.py` — 25 новых запросов по три раза только для правил.
 - `./Compare.command` на Mac или `python compare.py --model qwen2.5:3b` с запущенной Ollama — по 75 проверок обоих маршрутизаторов. Итоговая таблица и полные результаты сохраняются в comparison.md и comparison.jsonl. Исходные замеры qwen.jsonl и baseline.jsonl сохраняются.
+
+Итоги парного запуска доступны в [comparison.md](comparison.md). Вариант с Qwen прошёл 17 из 25 новых формулировок, правила — 16 из 25. [Отчёт](REPORT.md) включает разбор расхождений и эксперимент с восстановлением записей SQLite.
