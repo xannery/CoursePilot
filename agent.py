@@ -170,11 +170,36 @@ class Agent:
                     self.pending=(secrets.token_urlsafe(),tool,oid)
                     return 'confirm',f'Подтверди {label} по заказу {oid} или отмени действие.'
                 stage=tool
-            elif stage=='refund':
-                self.db.execute("INSERT INTO refunds(order_id,amount,created_at,reason) VALUES(?,?,?,?)",(oid,r['amount'],TODAY,'По запросу покупателя'))
-                self.db.execute("UPDATE orders SET status='refunded' WHERE id=?",(oid,))
-                return 'refunded',f"По {oid} оформлен возврат {r['amount']} ₽. Деньги придут за 5–10 рабочих дней."
-            else:
-                self.db.execute('INSERT INTO certificates(order_id,created_at) VALUES(?,?)',(oid,TODAY))
-                return 'issued',f'Сертификат по {oid} выдан {TODAY}.'
+            elif stage in ('refund','certificate','retry'):
+                # BEGIN IMMEDIATE already holds the write lock for this confirmation.
+                self.db.execute('SAVEPOINT operation')
+                self._write(tool, oid, r['amount'])
+                valid = self._verified(tool, oid, r['amount'])
+                self.trace[-1] = ('retry:' if stage=='retry' else '') + tool + (':verified' if valid else ':mismatch')
+                if not valid:
+                    self.db.execute('ROLLBACK TO operation')
+                self.db.execute('RELEASE operation')
+                if valid:
+                    if tool=='refund':
+                        return 'refunded',f"По {oid} оформлен возврат {r['amount']} ₽. Деньги придут за 5–10 рабочих дней."
+                    return 'issued',f'Сертификат по {oid} выдан {TODAY}.'
+                if stage=='retry':
+                    return 'failed','Проверка записи не прошла. Изменения отменены. Напишите на support@example.com'
+                stage='retry'
         return 'limit','Не удалось завершить запрос за отведённое число шагов.'
+
+    def _write(self, tool, oid, amount):
+        if tool=='refund':
+            self.db.execute("INSERT INTO refunds(order_id,amount,created_at,reason) VALUES(?,?,?,?)",
+                            (oid,amount,TODAY,'По запросу покупателя'))
+            self.db.execute("UPDATE orders SET status='refunded' WHERE id=?",(oid,))
+        else:
+            self.db.execute('INSERT INTO certificates(order_id,created_at) VALUES(?,?)',(oid,TODAY))
+
+    def _verified(self, tool, oid, amount):
+        if tool=='refund':
+            return bool(self.db.execute("""SELECT 1 FROM orders o JOIN refunds r ON r.order_id=o.id
+                WHERE o.id=? AND o.status='refunded' AND r.amount=? AND r.created_at=?""",
+                (oid,amount,TODAY)).fetchone())
+        return bool(self.db.execute("SELECT 1 FROM certificates WHERE order_id=? AND created_at=?",
+                                    (oid,TODAY)).fetchone())

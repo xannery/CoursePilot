@@ -52,3 +52,9 @@ docker run --rm -p 127.0.0.1:8088:8088 coursepilot
 ## Сравнение версий
 
 Исходные результаты Qwen сохранены в baseline.md и baseline.jsonl. Команда `python replay.py` повторяет выбор инструментов из исходного журнала с новой проверкой и записывает replay.jsonl. Для нового измерения с реальной моделью используйте Eval.command. Файлы qwen.md и qwen.jsonl обновляются при повторном запуске, baseline остаётся неизменным.
+
+## Дополнительные эксперименты
+
+- `python feedback_eval.py` — контрольный и экспериментальный режимы на четырёх видах сбоев SQLite. Трейсы сохраняются в feedback.jsonl.
+- `python compare.py` — 25 новых запросов по три раза только для правил.
+- `./Compare.command` на Mac или `python compare.py --model qwen2.5:3b` с запущенной Ollama — по 75 проверок обоих маршрутизаторов. Итоговая таблица и полные результаты сохраняются в comparison.md и comparison.jsonl. Исходные замеры qwen.jsonl и baseline.jsonl сохраняются.

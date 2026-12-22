@@ -38,3 +38,10 @@ def test_route_validation():
     assert validate_route('проверь статус а-200','A-200','support')=='orders'
     assert validate_route('сколько пройдено по а-200','A-200','docs')=='orders'
     assert validate_route('оформи возврат а-200','A-200','refund')=='refund'
+
+def test_feedback():
+    from feedback_eval import experiment
+    for row in experiment():
+        assert row['ok']==row['feedback']
+        assert row['attempts']==1+int(row['feedback'])
+        assert len(row['steps'])<=4
